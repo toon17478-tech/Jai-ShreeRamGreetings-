@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🚩 जय हनुमान 🚩 - दिव्य आशीर्वाद</title>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Cinzel+Decorative:wght@700&family=Noto+Sans+Devanagari:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold:    #FFD700;
+  --gold2:   #F5A623;
+  --deepgold:#B8860B;
+  --orange:  #FF6B00;
+  --saffron: #FF9933;
+  --dark:    #0D0500;
+  --dark2:   #1A0800;
+  --dark3:   #2A1000;
+  --cream:   #FFF8DC;
+  --red:     #CC0000;
+  --glow:    rgba(255,165,0,0.5);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: radial-gradient(ellipse at top, #1a0800 0%, #0d0500 50%, #000 100%);
+  min-height:100vh;
+  font-family:'Noto Sans Devanagari', sans-serif;
+  overflow-x:hidden;
+  position:relative;
+}
+
+/* ── CANVAS ── */
+#fx-canvas {
+  position:fixed; top:0; left:0;
+  width:100%; height:100%;
+  pointer-events:none; z-index:5;
+}
+
+/* ── STARS ── */
+.stars { position:fixed; inset:0; pointer-events:none; z-index:1; }
+.star {
+  position:absolute; border-radius:50%;
+  background:#fff;
+  animation:twinkle 2s infinite alternate;
+}
+@keyframes twinkle {
+  from { opacity:0.15; transform:scale(1); }
+  to   { opacity:0.9;  transform:scale(1.6); }
+}
+
+/* ── PETALS ── */
+.petal {
+  position:fixed; pointer-events:none; z-index:3;
+  font-size:1rem;
+  animation:petalFall linear infinite;
+}
+@keyframes petalFall {
+  0%   { transform:translateY(-20px) rotate(0deg) translateX(0); opacity:0; }
+  10%  { opacity:1; }
+  90%  { opacity:0.7; }
+  100% { transform:translateY(100vh) rotate(720deg) translateX(40px); opacity:0; }
+}
+
+/* ── MAIN WRAP ── */
+.page-wrap {
+  position:relative; z-index:10;
+  max-width:520px;
+  margin:0 auto;
+  min-height:100vh;
+  display:flex; flex-direction:column; align-items:center;
+}
+
+/* ── TOP SENDER BANNER (received view) ── */
+.sender-banner {
+  display:none;
+  width:100%;
+  background:linear-gradient(135deg, rgba(180,100,0,0.35), rgba(255,165,0,0.15));
+  border-bottom:1.5px solid rgba(255,215,0,0.4);
+  padding:10px 20px;
+  text-align:center;
+  backdrop-filter:blur(8px);
+}
+.sender-banner-text {
+  font-size:0.82rem;
+  color:var(--gold);
+  letter-spacing:1px;
+  font-family:'Tiro Devanagari Hindi', serif;
+}
+.sender-banner-name {
+  font-size:1.1rem; font-weight:700;
+  color:#fff;
+  text-shadow:0 0 12px var(--gold);
+}
+
+/* ── HERO IMAGE SECTION ── */
+.hero-section {
+  width:100%;
+  position:relative;
+  overflow:hidden;
+}
+.hero-section::before {
+  content:'';
+  position:absolute; inset:0;
+  background:
+    radial-gradient(ellipse at top, rgba(255,165,0,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse at bottom, rgba(0,0,0,0.9) 0%, transparent 50%);
+  z-index:2; pointer-events:none;
+}
+
+.hero-img {
+  width:100%; display:block;
+  animation:heroBreath 6s ease-in-out infinite;
+  position:relative; z-index:1;
+}
+.hero-img-fallback {
+  display:none;
+  width:100%; min-height:400px;
+  background:radial-gradient(ellipse at center, #3a1500 0%, #0d0500 100%);
+  align-items:center; justify-content:center;
+  font-size:8rem;
+}
+@keyframes heroBreath {
+  0%,100% { transform:scale(1); filter:brightness(1); }
+  50%      { transform:scale(1.015); filter:brightness(1.08) drop-shadow(0 0 30px rgba(255,165,0,0.4)); }
+}
+
+/* Gold halo glow overlay */
+.halo-glow {
+  position:absolute; top:8%; left:50%;
+  transform:translateX(-50%);
+  width:200px; height:200px;
+  background:radial-gradient(circle, rgba(255,215,0,0.25) 0%, transparent 70%);
+  border-radius:50%;
+  animation:haloGlow 3s ease-in-out infinite;
+  z-index:3; pointer-events:none;
+}
+@keyframes haloGlow {
+  0%,100% { opacity:0.6; transform:translateX(-50%) scale(1); }
+  50%      { opacity:1;   transform:translateX(-50%) scale(1.2); }
+}
+
+/* ── TITLE BLOCK ── */
+.title-block {
+  width:100%;
+  padding:10px 20px 0;
+  text-align:center;
+  position:relative; z-index:10;
+  margin-top:-60px;
+}
+.jai-shri-ram {
+  font-size:0.95rem;
+  color:var(--gold);
+  letter-spacing:3px;
+  font-family:'Tiro Devanagari Hindi', serif;
+  text-shadow:0 0 10px rgba(255,215,0,0.6);
+  margin-bottom:4px;
+  display:flex; align-items:center; justify-content:center; gap:8px;
+}
+.flag-emoji { font-size:1rem; }
+
+.jai-hanuman-title {
+  font-family:'Noto Sans Devanagari', sans-serif;
+  font-weight:900;
+  font-size:clamp(2.8rem, 12vw, 4.5rem);
+  background:linear-gradient(180deg, #FFE566 0%, #FFB300 30%, #FF8C00 60%, #B8860B 100%);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  background-clip:text;
+  line-height:1;
+  text-shadow:none;
+  filter:drop-shadow(0 4px 20px rgba(255,165,0,0.8));
+  animation:titleShine 4s linear infinite;
+  background-size:100% 200%;
+  letter-spacing:2px;
+}
+@keyframes titleShine {
+  0%,100% { background-position:0% 0%; }
+  50%      { background-position:0% 100%; }
+}
+
+.subtitle-text {
+  font-family:'Tiro Devanagari Hindi', serif;
+  font-size:0.92rem;
+  color:rgba(255,248,220,0.85);
+  line-height:1.7;
+  margin-top:8px;
+  text-shadow:0 1px 4px rgba(0,0,0,0.8);
+}
+
+/* gold divider */
+.gold-divider {
+  width:80%; max-width:300px;
+  height:1px;
+  background:linear-gradient(to right, transparent, var(--gold), transparent);
+  margin:12px auto;
+  position:relative;
+}
+.gold-divider::after {
+  content:'❖';
+  position:absolute; top:50%; left:50%;
+  transform:translate(-50%,-50%);
+  color:var(--gold);
+  font-size:0.7rem;
+  background:var(--dark);
+  padding:0 6px;
+}
+
+/* ── BLESSING CARD (received view) ── */
+.blessing-card {
+  display:none;
+  width:calc(100% - 32px);
+  background:linear-gradient(135deg, rgba(40,15,0,0.9), rgba(20,8,0,0.95));
+  border:1.5px solid rgba(255,165,0,0.4);
+  border-radius:16px;
+  padding:18px 20px;
+  margin:14px 16px;
+  text-align:center;
+  box-shadow:0 0 30px rgba(255,165,0,0.15), inset 0 0 20px rgba(255,140,0,0.05);
+}
+.blessing-from {
+  font-size:0.78rem; letter-spacing:1px;
+  color:var(--gold2); margin-bottom:4px;
+}
+.blessing-name {
+  font-size:1.3rem; font-weight:700;
+  color:var(--gold);
+  text-shadow:0 0 15px rgba(255,215,0,0.7);
+  animation:blessPulse 2s ease-in-out infinite;
+  margin-bottom:10px;
+}
+@keyframes blessPulse { 0%,100%{transform:scale(1);} 50%{transform:scale(1.04);} }
+.blessing-body {
+  font-family:'Tiro Devanagari Hindi', serif;
+  font-size:0.88rem; line-height:1.8;
+  color:rgba(255,248,220,0.9);
+}
+
+/* share count bar */
+.share-count-wrap {
+  display:none;
+  width:calc(100% - 32px);
+  background:linear-gradient(135deg, rgba(40,15,0,0.9), rgba(20,8,0,0.95));
+  border:1.5px solid rgba(255,165,0,0.3);
+  border-radius:14px;
+  padding:14px 18px;
+  margin:0 16px 14px;
+}
+.share-count-text {
+  font-family:'Tiro Devanagari Hindi', serif;
+  font-size:0.8rem; color:rgba(255,248,220,0.8);
+  margin-bottom:10px; text-align:center;
+  display:flex; align-items:center; justify-content:center; gap:6px;
+}
+.progress-bar-bg {
+  width:100%; height:8px;
+  background:rgba(255,255,255,0.1);
+  border-radius:4px; overflow:hidden;
+}
+.progress-bar-fill {
+  height:100%;
+  background:linear-gradient(to right, var(--gold), var(--orange));
+  border-radius:4px; width:0%;
+  transition:width 1s ease;
+  box-shadow:0 0 8px rgba(255,165,0,0.5);
+}
+.progress-label {
+  font-size:0.68rem; color:rgba(255,215,0,0.6);
+  text-align:center; margin-top:6px;
+  font-family:'Tiro Devanagari Hindi', serif;
+}
+
+/* ── INPUT SECTION ── */
+.input-section {
+  width:calc(100% - 32px);
+  background:linear-gradient(135deg, rgba(30,12,0,0.92), rgba(15,6,0,0.95));
+  border:1.5px solid rgba(255,165,0,0.35);
+  border-radius:18px;
+  padding:20px 18px;
+  margin:0 16px 16px;
+  box-shadow:0 0 25px rgba(255,140,0,0.1);
+}
+.input-label-row {
+  font-family:'Tiro Devanagari Hindi', serif;
+  font-size:0.75rem;
+  color:rgba(255,215,0,0.7);
+  letter-spacing:1px;
+  margin-bottom:10px;
+  text-align:center;
+}
+.name-input-wrap {
+  display:flex; align-items:center;
+  background:rgba(255,255,255,0.06);
+  border:1.5px solid rgba(255,165,0,0.3);
+  border-radius:10px;
+  padding:0 14px;
+  margin-bottom:12px;
+  transition:border-color .3s, box-shadow .3s;
+}
+.name-input-wrap:focus-within {
+  border-color:var(--gold);
+  box-shadow:0 0 18px rgba(255,215,0,0.25);
+}
+.name-input-wrap span { font-size:1.1rem; margin-right:8px; }
+.name-input {
+  flex:1; padding:13px 0;
+  background:transparent; border:none;
+  color:var(--cream); font-size:1rem;
+  font-family:'Tiro Devanagari Hindi', serif;
+  outline:none;
+}
+.name-input::placeholder { color:rgba(255,248,220,0.3); }
+
+.btn-whatsapp {
+  width:100%;
+  padding:14px 20px;
+  background:linear-gradient(135deg, #25D366, #128C7E);
+  border:none; border-radius:12px;
+  color:#fff;
+  font-size:1rem; font-weight:700;
+  font-family:'Noto Sans Devanagari', sans-serif;
+  cursor:pointer;
+  display:flex; align-items:center; justify-content:center; gap:10px;
+  transition:all .3s;
+  box-shadow:0 6px 25px rgba(37,211,102,0.35);
+  letter-spacing:0.5px;
+}
+.btn-whatsapp:hover { transform:translateY(-2px); box-shadow:0 10px 35px rgba(37,211,102,0.5); }
+.btn-whatsapp:active { transform:scale(0.98); }
+.btn-whatsapp svg { width:24px; height:24px; flex-shrink:0; }
+
+.link-display {
+  display:none;
+  margin-top:10px;
+  padding:9px 12px;
+  background:rgba(255,255,255,0.04);
+  border:1px dashed rgba(255,165,0,0.3);
+  border-radius:8px;
+  color:rgba(255,165,0,0.8);
+  font-size:0.65rem;
+  word-break:break-all;
+  font-family:monospace;
+  text-align:left;
+}
+
+/* ── BOTTOM 3 TILES ── */
+.tiles-row {
+  display:flex; gap:10px;
+  width:calc(100% - 32px);
+  margin:0 16px 24px;
+}
+.tile {
+  flex:1;
+  background:linear-gradient(135deg, rgba(40,15,0,0.9), rgba(20,8,0,0.95));
+  border:1px solid rgba(255,165,0,0.25);
+  border-radius:14px;
+  padding:16px 8px 12px;
+  text-align:center;
+  cursor:pointer;
+  transition:all .3s;
+}
+.tile:hover {
+  border-color:rgba(255,165,0,0.6);
+  background:rgba(60,25,0,0.9);
+  transform:translateY(-3px);
+  box-shadow:0 8px 20px rgba(255,140,0,0.2);
+}
+.tile-icon { font-size:1.8rem; display:block; margin-bottom:8px; }
+.tile-label {
+  font-family:'Tiro Devanagari Hindi', serif;
+  font-size:0.7rem; line-height:1.4;
+  color:rgba(255,248,220,0.8);
+}
+
+/* ── DIYAS BOTTOM ── */
+.diyas-row {
+  display:flex; justify-content:space-between;
+  width:100%; padding:0 10px;
+  margin-bottom:10px;
+}
+.diya { font-size:2rem; animation:diyaFlicker 1.5s ease-in-out infinite alternate; }
+.diya:nth-child(2) { animation-delay:.5s; }
+@keyframes diyaFlicker {
+  0%  { filter:drop-shadow(0 0 6px orange); transform:scale(1); }
+  100%{ filter:drop-shadow(0 0 16px #FFD700); transform:scale(1.1); }
+}
+
+/* ── MODAL (Hanuman Chalisa / Blessing) ── */
+.modal-overlay {
+  display:none; position:fixed; inset:0; z-index:500;
+  background:rgba(0,0,0,0.82);
+  backdrop-filter:blur(6px);
+  align-items:center; justify-content:center;
+  padding:20px;
+}
+.modal-overlay.show { display:flex; }
+.modal-box {
+  background:linear-gradient(160deg, #1a0800, #0d0500);
+  border:1.5px solid rgba(255,165,0,0.5);
+  border-radius:20px;
+  padding:28px 22px;
+  max-width:420px; width:100%;
+  max-height:80vh; overflow-y:auto;
+  box-shadow:0 20px 60px rgba(255,140,0,0.2);
+  animation:modalPop .4s cubic-bezier(.34,1.56,.64,1);
+  position:relative;
+}
+@keyframes modalPop { from{transform:scale(0.6);opacity:0;} to{transform:scale(1);opacity:1;} }
+.modal-title {
+  font-family:'Noto Sans Devanagari', sans-serif;
+  font-weight:700; font-size:1.4rem;
+  color:var(--gold);
+  text-align:center; margin-bottom:14px;
+  text-shadow:0 0 12px rgba(255,215,0,0.5);
+}
+.modal-body {
+  font-family:'Tiro Devanagari Hindi', serif;
+  font-size:0.88rem; line-height:2.1;
+  color:rgba(255,248,220,0.9);
+  text-align:center;
+}
+.modal-close {
+  position:absolute; top:12px; right:14px;
+  background:rgba(255,165,0,0.15);
+  border:1px solid rgba(255,165,0,0.3);
+  border-radius:50%;
+  color:var(--gold); font-size:1rem;
+  width:30px; height:30px;
+  cursor:pointer; display:flex;
+  align-items:center; justify-content:center;
+  transition:all .3s;
+}
+.modal-close:hover { background:rgba(255,165,0,0.3); }
+
+/* spacer */
+.spacer-20 { height:20px; }
+</style>
+</head>
+<body>
+
+<canvas id="fx-canvas"></canvas>
+<div class="stars" id="starsEl"></div>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="chalisaModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('chalisaModal')">✕</button>
+    <div class="modal-title">🙏 हनुमान चालीसा 🙏</div>
+    <div class="modal-body">
+      दोहा:<br>
+      श्रीगुरु चरन सरोज रज, निज मनु मुकुरु सुधारि।<br>
+      बरनऊँ रघुबर बिमल जसु, जो दायकु फल चारि॥<br><br>
+      चौपाई:<br>
+      जय हनुमान ज्ञान गुण सागर।<br>
+      जय कपीस तिहुँ लोक उजागर॥<br><br>
+      राम दूत अतुलित बल धामा।<br>
+      अञ्जनि-पुत्र पवनसुत नामा॥<br><br>
+      महावीर विक्रम बजरंगी।<br>
+      कुमति निवार सुमति के संगी॥<br><br>
+      कञ्चन बरन बिराज सुबेसा।<br>
+      कानन कुण्डल कुञ्चित केसा॥<br><br>
+      हाथ बज्र औ ध्वजा बिराजे।<br>
+      काँधे मूँज जनेऊ साजे॥<br><br>
+      शंकर सुवन केसरी नन्दन।<br>
+      तेज प्रताप महा जग वन्दन॥<br><br>
+      विद्यावान गुनी अति चातुर।<br>
+      राम काज करिबे को आतुर॥<br><br>
+      ... (सम्पूर्ण चालीसा) ...<br><br>
+      दोहा:<br>
+      पवनतनय संकट हरण, मंगल मूरति रूप।<br>
+      राम लखन सीता सहित, हृदय बसहु सुरभूप॥<br><br>
+      🚩 जय श्री राम 🚩 जय हनुमान 🙏
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="blessingModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('blessingModal')">✕</button>
+    <div class="modal-title">🌺 आज का दिव्य आशीर्वाद</div>
+    <div class="modal-body" id="dailyBlessingText">
+      बजरंगबली की कृपा आज आप पर बरसे।<br><br>
+      🙏 आपके जीवन में सुख, शांति और समृद्धि हमेशा बनी रहे।<br><br>
+      हर कदम पर हनुमान जी का आशीर्वाद आपके साथ हो।<br><br>
+      🚩 मंगलवार को हनुमान जी का स्मरण करें — वे हर विपदा से रक्षा करेंगे।<br><br>
+      जय श्री राम! जय बजरंगबली! 🌟
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="ramModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('ramModal')">✕</button>
+    <div class="modal-title">🚩 जय श्री राम 🚩</div>
+    <div class="modal-body">
+      राम नाम सत्य है।<br><br>
+      श्री राम, जय राम, जय जय राम॥<br><br>
+      मर्यादा पुरुषोत्तम भगवान श्री राम की जय!<br><br>
+      🙏 राम नाम जपने से मन शुद्ध होता है,<br>
+      आत्मा को शांति मिलती है।<br><br>
+      हर दिन राम नाम का जाप करें:<br><br>
+      <strong style="color:var(--gold);font-size:1.2rem;">
+        राम राम राम राम राम<br>
+        राम राम राम राम राम॥
+      </strong><br><br>
+      जय श्री राम! 🚩
+    </div>
+  </div>
+</div>
+
+<!-- PAGE WRAP -->
+<div class="page-wrap">
+
+  <!-- SENDER BANNER (shown when link received) -->
+  <div class="sender-banner" id="senderBanner">
+    <div class="sender-banner-text">
+      ✨ <span id="senderNameTop"></span> ने आपको यह दिव्य आशीर्वाद भेजा है 🙏 ✨
+    </div>
+  </div>
+
+  <!-- HERO IMAGE -->
+  <div class="hero-section" style="width:100%;">
+    <div class="halo-glow"></div>
+    <img class="hero-img" src="hanuman.png" alt="Jai Hanuman"
+         onerror="this.style.display='none';document.querySelector('.hero-img-fallback').style.display='flex';">
+    <div class="hero-img-fallback">🙏</div>
+  </div>
+
+  <!-- TITLE BLOCK -->
+  <div class="title-block">
+    <div class="jai-shri-ram">
+      <span class="flag-emoji">🚩</span>
+      जय श्री राम
+      <span class="flag-emoji">🚩</span>
+    </div>
+    <div class="jai-hanuman-title">जय हनुमान</div>
+    <div class="gold-divider"></div>
+    <div class="subtitle-text">
+      बजरंगबली की कृपा आप और<br>
+      आपके परिवार पर सदा बनी रहे 🙏
+    </div>
+  </div>
+
+  <div class="spacer-20"></div>
+
+  <!-- BLESSING CARD (received view) -->
+  <div class="blessing-card" id="blessingCard">
+    <div class="blessing-from">🌺 <span id="senderNameCard"></span> की ओर से आपके लिए विशेष आशीर्वाद 🌺</div>
+    <div class="blessing-name" id="senderNameBig"></div>
+    <div class="gold-divider" style="margin:10px auto;"></div>
+    <div class="blessing-body">
+      बजरंगबली आपकी सभी मनोकामनाएँ पूर्ण करें,<br>
+      आपके जीवन में सुख, शांति, समृद्धि और सफलता बनी रहे। 🙏
+    </div>
+  </div>
+
+  <!-- SHARE COUNT (received view) -->
+  <div class="share-count-wrap" id="shareCountWrap">
+    <div class="share-count-text">
+      📣 इस दिव्य संदेश को 10 राम भक्तों तक<br>पहुँचाएँ और आशीर्वाद प्राप्त करें।
+    </div>
+    <div class="progress-bar-bg">
+      <div class="progress-bar-fill" id="progressFill"></div>
+    </div>
+    <div class="progress-label" id="progressLabel">0/10 भक्तों तक पहुँचा</div>
+  </div>
+
+  <!-- INPUT SECTION -->
+  <div class="input-section" id="inputSection">
+    <div class="input-label-row">✍️ अपना नाम लिखें और आशीर्वाद भेजें</div>
+    <div class="name-input-wrap">
+      <span>✏️</span>
+      <input type="text" class="name-input" id="nameInput"
+             placeholder="अपना नाम लिखें..." maxlength="30">
+    </div>
+    <button class="btn-whatsapp" onclick="handleShare()">
+      <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="16" cy="16" r="16" fill="#25D366"/>
+        <path fill-rule="evenodd" clip-rule="evenodd"
+          d="M16 6C10.477 6 6 10.477 6 16c0 1.99.574 3.843 1.567 5.408L6 26l4.76-1.527A9.954 9.954 0 0016 26c5.523 0 10-4.477 10-10S21.523 6 16 6zm-4.17 5.5c.18 0 .375.01.54.017.18.008.38.02.57.43.224.484.71 1.74.773 1.867.063.127.105.275.02.443-.082.168-.124.273-.247.42-.124.148-.26.33-.372.443-.124.124-.252.26-.108.51.144.25.64 1.055 1.375 1.71.944.84 1.74 1.1 1.99 1.223.25.124.396.105.543-.063.147-.168.625-.73.792-.98.168-.25.335-.21.562-.126.228.085 1.447.682 1.695.807.249.124.415.187.477.29.063.104.063.604-.147 1.187-.21.583-1.23 1.146-1.687 1.188-.456.042-.5.334-3.146-.77-2.918-1.216-4.76-4.188-4.905-4.378-.144-.19-1.177-1.563-1.177-2.98 0-1.415.742-2.11 1.006-2.396.264-.285.575-.357.766-.357z"
+          fill="white"/>
+      </svg>
+      WhatsApp पर शेयर करें
+    </button>
+    <div class="link-display" id="linkDisplay"></div>
+  </div>
+
+  <!-- 3 TILES -->
+  <div class="tiles-row">
+    <div class="tile" onclick="openModal('chalisaModal')">
+      <span class="tile-icon">📿</span>
+      <div class="tile-label">हनुमान चालीसा पढ़ें</div>
+    </div>
+    <div class="tile" onclick="openModal('blessingModal')">
+      <span class="tile-icon">🌺</span>
+      <div class="tile-label">आज का दिव्य आशीर्वाद</div>
+    </div>
+    <div class="tile" onclick="openModal('ramModal')">
+      <span class="tile-icon">🙏</span>
+      <div class="tile-label">जय श्री राम बोलें</div>
+    </div>
+  </div>
+
+  <!-- DIYAS -->
+  <div class="diyas-row">
+    <span class="diya">🪔</span>
+    <span class="diya">🪔</span>
+    <span class="diya">🪔</span>
+    <span class="diya">🪔</span>
+    <span class="diya">🪔</span>
+  </div>
+
+</div><!-- /page-wrap -->
+
+<script>
+// ═══════════════════════════════════════════
+// STARS
+// ═══════════════════════════════════════════
+(function() {
+  const el = document.getElementById('starsEl');
+  for (let i = 0; i < 100; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.style.cssText = `
+      left:${Math.random()*100}%;
+      top:${Math.random()*100}%;
+      width:${1+Math.random()*2}px;
+      height:${1+Math.random()*2}px;
+      animation-delay:${Math.random()*3}s;
+      animation-duration:${1.5+Math.random()*2.5}s;
+    `;
+    el.appendChild(s);
+  }
+})();
+
+// ═══════════════════════════════════════════
+// FALLING PETALS
+// ═══════════════════════════════════════════
+const PETALS = ['🌸','🌺','🌼','✨','🌹','💮'];
+function spawnPetal() {
+  const p = document.createElement('div');
+  p.className = 'petal';
+  p.textContent = PETALS[Math.floor(Math.random() * PETALS.length)];
+  const dur = 5 + Math.random() * 8;
+  p.style.cssText = `
+    left:${Math.random()*100}vw;
+    font-size:${0.7+Math.random()}rem;
+    animation-duration:${dur}s;
+    animation-delay:${Math.random()*3}s;
+  `;
+  document.body.appendChild(p);
+  setTimeout(() => p.remove(), (dur + 4) * 1000);
+}
+setInterval(spawnPetal, 600);
+
+// ═══════════════════════════════════════════
+// FIREWORKS CANVAS ENGINE (3x)
+// ═══════════════════════════════════════════
+const canvas = document.getElementById('fx-canvas');
+const ctx = canvas.getContext('2d');
+function resizeC() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+resizeC();
+window.addEventListener('resize', resizeC);
+
+// ── OPTIMIZED FIREWORKS (smooth, mobile-friendly) ──
+const MAX_PARTICLES = 300; // hard cap — no hang
+let particles = [], rockets = [];
+
+class Particle {
+  constructor(x, y, hue) {
+    const a = Math.random() * Math.PI * 2;
+    const spd = 2 + Math.random() * 5;
+    this.x = x; this.y = y;
+    this.vx = Math.cos(a) * spd;
+    this.vy = Math.sin(a) * spd;
+    this.hue = hue;
+    this.alpha = 1;
+    this.decay = 0.025 + Math.random() * 0.02; // fast fade = no slowdown
+    this.size = 1.5 + Math.random() * 2;
+    this.gravity = 0.12; // faster fall
+  }
+  update() {
+    this.x += this.vx; this.y += this.vy;
+    this.vy += this.gravity; this.vx *= 0.97;
+    this.alpha -= this.decay;
+  }
+  draw() {
+    ctx.globalAlpha = this.alpha;
+    ctx.fillStyle = `hsl(${this.hue},100%,65%)`;
+    ctx.fillRect(this.x - this.size/2, this.y - this.size/2, this.size, this.size);
+    ctx.globalAlpha = 1;
+  }
+}
+
+class Rocket {
+  constructor() {
+    this.x = canvas.width * (0.1 + Math.random() * 0.8);
+    this.y = canvas.height + 5;
+    this.targetY = canvas.height * (0.1 + Math.random() * 0.4);
+    this.vy = -(8 + Math.random() * 6); // fast rise
+    this.hue = Math.random() * 360;
+    this.exploded = false;
+  }
+  update() {
+    this.y += this.vy;
+    if (this.y <= this.targetY) {
+      this.exploded = true;
+      explode(this.x, this.y, this.hue);
+      playBoom(this.x);
+    }
+  }
+  draw() {
+    ctx.globalAlpha = 0.9;
+    ctx.fillStyle = `hsl(${this.hue},100%,75%)`;
+    ctx.fillRect(this.x - 1.5, this.y, 3, 8);
+    ctx.globalAlpha = 1;
+  }
+}
+
+function explode(x, y, hue) {
+  // Only add if under cap
+  if (particles.length >= MAX_PARTICLES) return;
+  const room = MAX_PARTICLES - particles.length;
+  const count = Math.min(55, room); // 55 per burst — sharp & fast
+  const h2 = (hue + 40) % 360;
+  for (let i = 0; i < count; i++) {
+    particles.push(new Particle(x, y, i % 3 === 0 ? 45 : i % 3 === 1 ? hue : h2));
+  }
+}
+
+// 1 rocket every 1.2s — smooth, not overwhelming
+setInterval(() => rockets.push(new Rocket()), 1200);
+
+let lastTime = 0;
+function animFX(ts) {
+  // Throttle to ~40fps on slow devices
+  if (ts - lastTime < 24) { requestAnimationFrame(animFX); return; }
+  lastTime = ts;
+
+  ctx.fillStyle = 'rgba(0,0,0,0.22)';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  rockets = rockets.filter(r => !r.exploded);
+  rockets.forEach(r => { r.update(); r.draw(); });
+
+  particles = particles.filter(p => p.alpha > 0.05);
+  particles.forEach(p => { p.update(); p.draw(); });
+
+  requestAnimationFrame(animFX);
+}
+requestAnimationFrame(animFX);
+
+// ═══════════════════════════════════════════
+// URL PARAMS — sender name
+// ═══════════════════════════════════════════
+const urlP = new URLSearchParams(window.location.search);
+const senderRaw = urlP.get('from');
+const shareCount = parseInt(urlP.get('sc') || '0');
+
+if (senderRaw) {
+  const sender = decodeURIComponent(senderRaw);
+
+  // Top banner
+  document.getElementById('senderBanner').style.display = 'block';
+  document.getElementById('senderNameTop').textContent = sender;
+
+  // Blessing card
+  document.getElementById('blessingCard').style.display = 'block';
+  document.getElementById('senderNameCard').textContent = sender;
+  document.getElementById('senderNameBig').textContent = '🙏 ' + sender + ' की जय श्री राम 🙏';
+
+  // Share count bar
+  document.getElementById('shareCountWrap').style.display = 'block';
+  const pct = Math.min((shareCount / 10) * 100, 100);
+  setTimeout(() => {
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressLabel').textContent = shareCount + '/10 भक्तों तक पहुँचा';
+  }, 800);
+
+  // Burst fireworks on open (light)
+  setTimeout(() => {
+    for (let i = 0; i < 4; i++) {
+      setTimeout(() => explode(
+        canvas.width * (0.2 + Math.random() * 0.6),
+        canvas.height * (0.2 + Math.random() * 0.4),
+        Math.random() * 360
+      ), i * 400);
+    }
+  }, 600);
+}
+
+// ═══════════════════════════════════════════
+// SHARE HANDLER
+// ═══════════════════════════════════════════
+function handleShare() {
+  const name = document.getElementById('nameInput').value.trim();
+  if (!name) {
+    const inp = document.getElementById('nameInput');
+    inp.style.color = '#ff4444';
+    inp.parentElement.style.borderColor = '#ff4444';
+    inp.focus();
+    setTimeout(() => {
+      inp.style.color = '';
+      inp.parentElement.style.borderColor = '';
+    }, 1500);
+    return;
+  }
+
+  const base = window.location.href.split('?')[0];
+  const newSC = shareCount + 1;
+  const link = `${base}?from=${encodeURIComponent(name)}&sc=${newSC}`;
+
+  // Show link
+  const ld = document.getElementById('linkDisplay');
+  ld.style.display = 'block';
+  ld.textContent = '🔗 ' + link;
+
+  // Celebration burst (light)
+  for (let i = 0; i < 4; i++) {
+    setTimeout(() => explode(
+      canvas.width * (0.2 + Math.random() * 0.6),
+      canvas.height * (0.2 + Math.random() * 0.4),
+      Math.random() * 360
+    ), i * 300);
+  }
+
+  const msg =
+    `🚩 *जय श्री राम | जय हनुमान* 🚩\n\n` +
+    `🙏 *${name}* की ओर से आपको दिव्य आशीर्वाद!\n\n` +
+    `बजरंगबली आपकी सभी मनोकामनाएँ पूर्ण करें,\n` +
+    `आपके जीवन में सुख, शांति और समृद्धि बनी रहे। 🌟\n\n` +
+    `📿 इस दिव्य आशीर्वाद को खोलें:\n${link}\n\n` +
+    `🌺 10 राम भक्तों को भेजें — आशीर्वाद दोगुना होगा!`;
+
+  const waURL = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(msg);
+
+  if (navigator.share) {
+    navigator.share({
+      title: '🚩 जय हनुमान — दिव्य आशीर्वाद',
+      text: `🙏 ${name} की ओर से — जय श्री राम! बजरंगबली का आशीर्वाद।`,
+      url: link
+    }).catch(() => window.open(waURL, '_blank'));
+  } else {
+    window.open(waURL, '_blank');
+  }
+}
+
+document.getElementById('nameInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') handleShare();
+});
+
+// ═══════════════════════════════════════════
+// MODALS
+// ═══════════════════════════════════════════
+function openModal(id) { document.getElementById(id).classList.add('show'); }
+function closeModal(id) { document.getElementById(id).classList.remove('show'); }
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', e => { if (e.target === m) m.classList.remove('show'); });
+});
+
+// ═══════════════════════════════════════════
+// WEB AUDIO — BHAJAN MUSIC + BOOM SOUNDS
+// ═══════════════════════════════════════════
+let audioCtx = null, masterGain = null;
+let musicOn = false, loopTimer = null;
+let oscArr = [], droneArr = [];
+
+function initAudio() {
+  if (audioCtx) return;
+  audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  masterGain = audioCtx.createGain();
+  masterGain.gain.value = 0.42;
+  masterGain.connect(audioCtx.destination);
+}
+
+function makeReverb(s = 2.5) {
+  const len = audioCtx.sampleRate * s;
+  const buf = audioCtx.createBuffer(2, len, audioCtx.sampleRate);
+  for (let c = 0; c < 2; c++) {
+    const d = buf.getChannelData(c);
+    for (let i = 0; i < len; i++) d[i] = (Math.random()*2-1)*Math.pow(1-i/len, 2.2);
+  }
+  const cv = audioCtx.createConvolver(); cv.buffer = buf; return cv;
+}
+
+function note(freq, t, dur, type='sine', vol=0.1, det=0) {
+  const osc = audioCtx.createOscillator();
+  const g = audioCtx.createGain();
+  const rv = makeReverb(1.4);
+  osc.type = type; osc.frequency.value = freq; osc.detune.value = det;
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(vol, t + 0.06);
+  g.gain.setValueAtTime(vol, t + dur - 0.12);
+  g.gain.linearRampToValueAtTime(0, t + dur);
+  osc.connect(g); g.connect(rv); rv.connect(masterGain);
+  osc.start(t); osc.stop(t + dur + 0.05);
+  oscArr.push(osc);
+}
+
+function drum(t, type='bass') {
+  const buf = audioCtx.createBuffer(1, audioCtx.sampleRate*0.4, audioCtx.sampleRate);
+  const d = buf.getChannelData(0);
+  const tau = audioCtx.sampleRate * (type==='bass' ? 0.09 : 0.03);
+  for (let i=0;i<d.length;i++) d[i]=(Math.random()*2-1)*Math.exp(-i/tau);
+  const src = audioCtx.createBufferSource(); src.buffer = buf;
+  const filt = audioCtx.createBiquadFilter();
+  filt.type = type==='bass'?'lowpass':'bandpass';
+  filt.frequency.value = type==='bass'?130:650;
+  const g = audioCtx.createGain();
+  g.gain.setValueAtTime(type==='bass'?0.55:0.28, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t+0.38);
+  src.connect(filt); filt.connect(g); g.connect(masterGain);
+  src.start(t); src.stop(t+0.42);
+  oscArr.push(src);
+}
+
+function manjira(t) {
+  const osc = audioCtx.createOscillator();
+  const g = audioCtx.createGain();
+  osc.type = 'triangle';
+  osc.frequency.value = 2900 + Math.random()*500;
+  g.gain.setValueAtTime(0.1, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t+0.38);
+  osc.connect(g); g.connect(masterGain);
+  osc.start(t); osc.stop(t+0.4);
+  oscArr.push(osc);
+}
+
+// Yaman raga — C D E F# G A B C
+const YAMAN = [261.63,293.66,329.63,369.99,392,440,493.88,523.25,587.33,659.25,739.99,783.99];
+const BHAJAN = [
+  {n:4,d:.5},{n:5,d:.5},{n:7,d:1},{n:5,d:.5},{n:4,d:.5},{n:2,d:1.5},
+  {n:4,d:.5},{n:5,d:.5},{n:7,d:.5},{n:8,d:.5},{n:7,d:2},
+  {n:5,d:.5},{n:4,d:.5},{n:2,d:.5},{n:0,d:.5},{n:2,d:1.5},
+  {n:4,d:.5},{n:5,d:.5},{n:7,d:1},{n:5,d:2.5},
+  {n:7,d:.5},{n:8,d:.5},{n:10,d:1},{n:9,d:.5},{n:8,d:.5},{n:7,d:1.5},
+  {n:8,d:.5},{n:7,d:.5},{n:5,d:.5},{n:4,d:.5},{n:5,d:2},
+  {n:4,d:.5},{n:2,d:.5},{n:4,d:.5},{n:5,d:.5},{n:7,d:3},
+];
+const BT = 0.38;
+
+function scheduleLoop(startT) {
+  if (!musicOn) return;
+  let t = startT;
+  BHAJAN.forEach(({n,d}) => {
+    note(YAMAN[n], t, d*BT*0.82, 'triangle', 0.12);
+    if (n>=3) note(YAMAN[n-3]||YAMAN[0], t, d*BT*0.8, 'sine', 0.05, -3);
+    t += d*BT;
+  });
+  // Tabla pattern
+  const beats = Math.ceil((t-startT)/BT)+2;
+  for (let b=0;b<beats;b++) {
+    const bt = startT+b*BT;
+    if (b%4===0) drum(bt,'bass');
+    if (b%4===2) drum(bt,'bass');
+    if (b%2===1) drum(bt,'snare');
+    if (b%8===3||b%8===7) manjira(bt+BT*0.5);
+  }
+  const loopLen = BHAJAN.reduce((a,{d})=>a+d,0)*BT;
+  loopTimer = setTimeout(() => { if(musicOn) scheduleLoop(audioCtx.currentTime+0.05); }, (loopLen-0.25)*1000);
+}
+
+function startDrone() {
+  [261.63,329.63,392].forEach(f => {
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    const rv = makeReverb(4);
+    osc.type='sine'; osc.frequency.value=f;
+    g.gain.value=0.022;
+    osc.connect(g); g.connect(rv); rv.connect(masterGain);
+    osc.start(); droneArr.push({osc,g});
+  });
+}
+
+function stopAll() {
+  musicOn=false; clearTimeout(loopTimer);
+  oscArr.forEach(o=>{try{o.stop();}catch(e){}});
+  oscArr=[];
+  droneArr.forEach(({osc})=>{try{osc.stop();}catch(e){}});
+  droneArr=[];
+}
+
+// Music toggle via title click or button
+let musicBtn = null;
+
+function addMusicBtn() {
+  const btn = document.createElement('button');
+  btn.id = 'musicBtnEl';
+  btn.textContent = '🎵 भजन';
+  btn.style.cssText = `
+    position:fixed;top:12px;right:12px;z-index:200;
+    background:rgba(40,15,0,0.85);
+    border:1.5px solid rgba(255,165,0,0.5);
+    border-radius:50px;
+    color:var(--gold);padding:8px 16px;
+    font-size:0.75rem;cursor:pointer;
+    font-family:'Noto Sans Devanagari',sans-serif;
+    letter-spacing:1px;
+    box-shadow:0 4px 16px rgba(0,0,0,0.4);
+    transition:all .3s;
+    color:#FFD700;
+  `;
+  btn.onclick = function() {
+    if (!musicOn) {
+      initAudio();
+      if (audioCtx.state==='suspended') audioCtx.resume();
+      musicOn=true;
+      startDrone();
+      scheduleLoop(audioCtx.currentTime+0.1);
+      btn.textContent='🎶 बंद करें';
+    } else {
+      stopAll();
+      btn.textContent='🎵 भजन';
+    }
+  };
+  document.body.appendChild(btn);
+  musicBtn = btn;
+}
+addMusicBtn();
+
+// Boom sound on explosion
+function playBoom(x) {
+  if (!audioCtx || !musicOn) return;
+  const buf = audioCtx.createBuffer(1, audioCtx.sampleRate*0.55, audioCtx.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let i=0;i<d.length;i++) d[i]=(Math.random()*2-1)*Math.exp(-i/(audioCtx.sampleRate*0.13));
+  const src = audioCtx.createBufferSource(); src.buffer = buf;
+  const filt = audioCtx.createBiquadFilter(); filt.type='lowpass'; filt.frequency.value=280;
+  const g = audioCtx.createGain();
+  g.gain.setValueAtTime(0.3, audioCtx.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime+0.5);
+  const panner = audioCtx.createStereoPanner ? audioCtx.createStereoPanner() : null;
+  src.connect(filt); filt.connect(g);
+  if (panner) { panner.pan.value=(x/window.innerWidth)*2-1; g.connect(panner); panner.connect(masterGain); }
+  else g.connect(masterGain);
+  src.start(); src.stop(audioCtx.currentTime+0.55);
+}
+
+// Resume on user gesture
+document.addEventListener('click', () => {
+  if (audioCtx && audioCtx.state==='suspended') audioCtx.resume();
+}, {once:true});
+</script>
+</body>
+</html>
+
+<script>
+  atOptions = {
+    'key' : '94784fead8656dbc959af6c9d3f87e48',
+    'format' : 'iframe',
+    'height' : 50,
+    'width' : 320,
+    'params' : {}
+  };
+</script>
+<script src="https://www.highperformanceformat.com/94784fead8656dbc959af6c9d3f87e48/invoke.js"></script>
